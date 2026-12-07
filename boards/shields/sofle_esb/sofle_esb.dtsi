@@ -80,3 +80,20 @@ RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(4,5) RC(4,6) RC(3,6) RC(3,7) 
         prechargep = <0x22>;
     };
 };
+
+/*
+ * The ESB fork requires the legacy `nice_nano` build target, but the physical
+ * controllers are nice!nano v2 compatible. V2 uses active-high external power
+ * on P0.13 and needs a short power-up delay before initializing the OLED.
+ */
+&{/EXT_POWER} {
+    control-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
+    init-delay-ms = <50>;
+};
+
+&vbatt {
+    compatible = "zmk,battery-nrf-vddh";
+    /delete-property/ io-channels;
+    /delete-property/ output-ohms;
+    /delete-property/ full-ohms;
+};
