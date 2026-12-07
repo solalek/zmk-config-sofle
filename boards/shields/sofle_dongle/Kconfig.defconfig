@@ -1,4 +1,4 @@
-if SHIELD_SOFLE_DONGLE
+if SHIELD_SOFLE_DONGLE_CENTRAL
 
 config ZMK_KEYBOARD_NAME
     default "Sofle Dongle"
@@ -19,5 +19,15 @@ config BT_MAX_CONN
 
 config BT_MAX_PAIRED
     default 7
+
+endif
+
+if SHIELD_SOFLE_DONGLE_LEFT || SHIELD_SOFLE_DONGLE_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default n
 
 endif

@@ -19,10 +19,24 @@
 #
 ---
 include:
+  - board: nrf52840dongle_nrf52840
+    shield: sofle_dongle_central
+    cmake-args: -DCONFIG_BUILD_OUTPUT_BIN=n -DCONFIG_BUILD_OUTPUT_HEX=y
+    artifact-name: sofle_dongle_central
+
   - board: nice_nano_v2
-    shield: sofle_left
+    shield: sofle_dongle_left
+    artifact-name: sofle_dongle_left
+
   - board: nice_nano_v2
-    shield: sofle_right
+    shield: sofle_dongle_right
+    artifact-name: sofle_dongle_right
+
   - board: nice_nano_v2
     shield: settings_reset
-  # - board: nrf52840dongle_nrf52840
+    artifact-name: settings_reset_halves
+
+  - board: nrf52840dongle_nrf52840
+    shield: settings_reset
+    cmake-args: -DCONFIG_BUILD_OUTPUT_BIN=n -DCONFIG_BUILD_OUTPUT_HEX=y
+    artifact-name: settings_reset_dongle
