@@ -1,0 +1,17 @@
+/*
+ * The ESB fork uses the legacy `nice_nano` board target, while the physical
+ * controllers in this keyboard are nice!nano v2 compatible.  V1 and V2 use
+ * opposite polarity for the external-power pin that feeds the OLEDs.
+ */
+
+&{/EXT_POWER} {
+    control-gpios = <&gpio0 13 GPIO_ACTIVE_HIGH>;
+    init-delay-ms = <50>;
+};
+
+&vbatt {
+    compatible = "zmk,battery-nrf-vddh";
+    /delete-property/ io-channels;
+    /delete-property/ output-ohms;
+    /delete-property/ full-ohms;
+};
