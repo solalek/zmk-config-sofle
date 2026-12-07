@@ -1,8 +1,6 @@
 manifest:
   defaults:
-    # Track current ZMK until v0.4 is released. This includes the split BLE
-    # discovery fixes needed by a dongle with two peripherals.
-    revision: main
+    revision: v0.3
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
